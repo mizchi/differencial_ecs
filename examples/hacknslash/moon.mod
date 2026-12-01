@@ -3,7 +3,7 @@ name = "mizchi/dec_example_hacknslash"
 version = "0.1.0"
 
 import {
-  "mizchi/differencial_ecs@0.1.1",
+  "mizchi/differencial_ecs@0.1.2",
 }
 
 source = "src"
