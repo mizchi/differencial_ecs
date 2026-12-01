@@ -2,5 +2,10 @@ import {
   "mizchi/differencial_ecs" @dec,
 }
 
-options("is-main": true, targets: {"main.mbt": ["js"]})
+pkgtype(kind: "executable")
+
+options(
+  targets: { "main.mbt": [ "js" ] },
+)
+
 warnings = "-1-2-7-20-29-71"

@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  moonbit:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: js
+          - os: ubuntu-latest
+            target: native
+          - os: macos-latest
+            target: native
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install MoonBit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Install Linux LAPACK
+        if: runner.os == 'Linux' && matrix.target == 'native'
+        run: sudo apt-get update && sudo apt-get install -y liblapack-dev libblas-dev
+      - name: Build the library
+        run: moon build --target "${{ matrix.target }}"
+      - name: Build examples
+        env:
+          MOONBIT_TARGET: ${{ matrix.target }}
+        run: |
+          for example in examples/*; do
+            if [ "$MOONBIT_TARGET" = native ] && grep -q '^supported_targets = "js"$' "$example/moon.mod"; then
+              continue
+            fi
+            moon -C "$example" build --target "$MOONBIT_TARGET"
+          done

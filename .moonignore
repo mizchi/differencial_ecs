@@ -1,0 +1,9 @@
+_build/
+.mooncakes/
+target/
+*.mi
+examples
+.claude
+_build
+justfile
+node_modules

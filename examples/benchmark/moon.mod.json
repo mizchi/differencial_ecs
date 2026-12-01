@@ -1,8 +1,0 @@
-{
-  "name": "mizchi/dec_benchmark",
-  "version": "0.1.0",
-  "deps": {
-    "mizchi/differencial_ecs": { "path": "../.." }
-  },
-  "source": "src"
-}
